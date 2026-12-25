@@ -248,6 +248,9 @@
   .added-card h3{font-family:"Unbounded",sans-serif;font-size:1.15rem;font-weight:700;line-height:1.35}
   .added-card p{color:var(--muted);font-size:.97rem;flex:1}
   .added-card a{color:var(--cyan);font-weight:800}
+  .added-card .card-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px}
+  .added-card .card-links a{border-bottom:1px solid transparent;transition:border-color .3s}
+  .added-card .card-links a:hover{border-color:var(--cyan)}
   .add-panel{margin-top:26px;border:1px solid var(--line);border-radius:26px;padding:34px;
     background:linear-gradient(160deg,var(--surface),var(--surface-2));box-shadow:var(--shadow)}
   .add-panel[hidden]{display:none}
@@ -424,14 +427,14 @@
         </div>
         <div class="float-chip chip-b">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
-          <span>Projects Coming Soon<small>They will be added here</small></span>
+          <span>First Project Live<small>Personal Portfolio Website</small></span>
         </div>
       </div>
     </div>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track" id="marqueeTrack">
-        <span>BCA Student</span><span>Passing out in 2029</span><span>Meerut</span><span>Skills Coming Soon</span><span>Projects Coming Soon</span>
+        <span>BCA Student</span><span>Passing out in 2029</span><span>Meerut</span><span>Skills Coming Soon</span><span>First Project Live</span>
       </div>
     </div>
   </div>
@@ -443,7 +446,7 @@
     <div class="about-grid">
       <div class="card about-card reveal">
         <p>I'm <strong>Raj Saini</strong>, from <strong>Meerut</strong>. <strong>I'm currently a BCA student</strong> and <strong>will pass out in 2029</strong>.</p>
-        <p>There's nothing extra on this page yet — I'll add my <span class="hi">skills and projects</span> here myself later, once they're ready.</p>
+        <p>My first project — this portfolio website — is already live below. I'll add my <span class="hi">skills and more projects</span> here myself later, once they're ready.</p>
         <p>This portfolio is home to that journey — and it's <strong>open source on GitHub</strong>, so I can share everything I learn with everyone.</p>
       </div>
       <div class="card reveal d1">
@@ -452,7 +455,7 @@
           <div class="fact"><dt>Location</dt><dd>Meerut, India</dd></div>
           <div class="fact"><dt>Education</dt><dd>BCA Student · Pass out 2029</dd></div>
           <div class="fact"><dt>Skills</dt><dd>Coming Soon</dd></div>
-          <div class="fact"><dt>Projects</dt><dd>Coming Soon</dd></div>
+          <div class="fact"><dt>Projects</dt><dd><a href="https://rajsa1n1.github.io/personal-portfolio/" target="_blank" rel="noopener">Personal Portfolio Website ↗</a></dd></div>
           <div class="fact"><dt>GitHub</dt><dd><a href="https://github.com/RAJSA1N1" target="_blank" rel="noopener">@RAJSA1N1 ↗</a></dd></div>
         </dl>
       </div>
@@ -526,8 +529,8 @@
   -->
   <section id="projects" class="wrap">
     <p class="kicker reveal">03 · Projects</p>
-    <h2 class="reveal">Projects <span class="grad">coming soon.</span></h2>
-    <p class="sub reveal d1">Nothing has been added here yet — this space is left empty for my upcoming projects. When my first project is ready, it will appear right here.</p>
+    <h2 class="reveal">My first project <span class="grad">is live.</span></h2>
+    <p class="sub reveal d1">This portfolio website is my first project. More projects will be added here as I build them.</p>
 
     <div class="project-grid" id="projectGrid">
       <div class="slot reveal" data-placeholder>
@@ -594,14 +597,14 @@
         <p>I'm currently a BCA student and will pass out in 2029. Everything else will be added here later.</p>
       </div>
       <div class="step reveal d1">
-        <p class="when">Next · Projects</p>
-        <h3>First Project — Coming Soon</h3>
-        <p>I'll add the projects I finish to the Projects section above myself later.</p>
+        <p class="when">Now · Projects</p>
+        <h3>First Project — Live</h3>
+        <p>My personal portfolio website is my first project, live on GitHub Pages. I'll add more projects to the Projects section above as I finish them.</p>
       </div>
       <div class="step reveal d2">
         <p class="when">Next · GitHub</p>
-        <h3>Skills &amp; Projects — Coming Soon</h3>
-        <p>Space has been left empty for skills and projects — when they're ready, I'll add them here myself.</p>
+        <h3>Skills &amp; More Projects — Coming Soon</h3>
+        <p>Space has been left empty for skills and more projects — when they're ready, I'll add them here myself.</p>
       </div>
     </div>
   </section>
@@ -688,7 +691,7 @@
      this code ready-made — just paste it into the list below.
      ============================================================ */
   var PROJECTS = [
-    /* empty for now — the first project will be added here */
+    { label: "Project 01", title: "Personal Portfolio Website", description: "My personal portfolio website — the very page you are looking at. It introduces who I am, shares my journey as a BCA student, and will keep growing as I add my skills and more projects. It is open source and live on GitHub Pages.", tags: ["Open Source", "GitHub Pages"], live: "https://rajsa1n1.github.io/personal-portfolio/", repo: "https://github.com/RAJSA1N1/personal-portfolio" },
   ];
 
   /* ADD YOUR SKILLS HERE (later, once you've learned them)
@@ -805,14 +808,24 @@
     var card = document.createElement("article");
     card.className = "added-card";
     var tags = (p.tags || []).filter(Boolean);
+    var links = "";
+    if (p.live) links += '<a href="' + esc(p.live) + '" target="_blank" rel="noopener">View live site \u2197</a>';
+    if (p.repo) links += '<a href="' + esc(p.repo) + '" target="_blank" rel="noopener">GitHub repository \u2197</a>';
+    if (p.link) links += '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">View project \u2197</a>';
     card.innerHTML =
-      '<span class="slot-num" style="font-family:JetBrains Mono,monospace;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);font-weight:600">Project</span>' +
+      '<span class="slot-num" style="font-family:JetBrains Mono,monospace;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);font-weight:600">' + esc(p.label || "Project") + '</span>' +
       "<h3>" + esc(p.title) + "</h3><p>" + esc(p.description) + "</p>" +
       (tags.length ? '<ul class="tags" style="margin-top:4px">' + tags.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
-      (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">View project \u2197</a>' : "");
+      (links ? '<div class="card-links">' + links + "</div>" : "");
     var placeholder = grid.querySelector("[data-placeholder]");
-    if (placeholder) placeholder.remove();
-    grid.insertBefore(card, addBtn);
+    if (placeholder) {
+      /* take the placeholder's own slot so cards stay in order:
+         Project 01 card, then Project 02 placeholder, then Add */
+      grid.insertBefore(card, placeholder);
+      placeholder.remove();
+    } else {
+      grid.insertBefore(card, addBtn);
+    }
     return card;
   }
   PROJECTS.forEach(projectCard);
